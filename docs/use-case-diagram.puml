@@ -1,0 +1,66 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam wrapWidth 180
+
+actor "Customer / Guest" as Guest
+actor STAFF as Staff
+actor ADMIN as Admin
+Admin --|> Staff
+
+rectangle "Balsių Kebabai Ordering System" {
+  package "Customer ordering" {
+    usecase "View business contacts\nand opening hours" as UC01
+    usecase "Browse menu and\nproduct allergen information" as UC02
+    usecase "Configure product\nand add to cart" as UC03
+    usecase "View and manage cart" as UC04
+    usecase "Place pickup order\n(pay at pickup)" as UC05
+    usecase "Track order status\nand ready-time estimate" as UC06
+  }
+  package "Restaurant operations" {
+    usecase "Sign in / sign out" as UC07
+    usecase "Monitor orders and\nview order details / history" as UC08
+    usecase "Enable dashboard\nsound alerts" as UC09
+    usecase "Manage order status\nand preparation estimate" as UC10
+    usecase "Set product, variant and\nmodifier availability" as UC11
+    usecase "Pause / resume\nonline ordering" as UC12
+  }
+  package "Administration" {
+    usecase "Create / edit products\nand control visibility" as UC13
+    usecase "Create / edit categories\nand their order" as UC14
+    usecase "Create / edit variants" as UC15
+    usecase "Create / edit modifier\ngroups and options" as UC16
+    usecase "Assign / unassign\nproduct modifier groups" as UC17
+    usecase "Create / edit allergens\nand manage assignments" as UC18
+    usecase "Set opening hours\nand dated exceptions" as UC19
+    usecase "Configure pickup timing\nand slot capacity" as UC20
+    usecase "Edit business and\nonline ordering settings" as UC21
+    usecase "Manage staff accounts" as UC22
+  }
+}
+
+Guest -- UC01
+Guest -- UC02
+Guest -- UC03
+Guest -- UC04
+Guest -- UC05
+Guest -- UC06
+Staff -- UC07
+Staff -- UC08
+Staff -- UC09
+Staff -- UC10
+Staff -- UC11
+Staff -- UC12
+Admin -- UC13
+Admin -- UC14
+Admin -- UC15
+Admin -- UC16
+Admin -- UC17
+Admin -- UC18
+Admin -- UC19
+Admin -- UC20
+Admin -- UC21
+Admin -- UC22
+@enduml

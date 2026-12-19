@@ -1,0 +1,41 @@
+.kitchen{display:grid;grid-template-columns:205px minmax(0,1fr);gap:clamp(16px,2vw,32px);width:95%;max-width:1550px;margin:32px auto}
+.kitchen-nav summary,.kitchen-history summary{cursor:pointer;font-weight:700}
+.kitchen-nav h2{color:var(--muted);font-size:.875rem;margin:22px 10px 6px}
+.kitchen-nav a,.kitchen-history a{display:block;text-decoration:none;padding:9px 10px;border-radius:12px}
+.kitchen-nav a:hover,.kitchen-history a:hover{background:white}
+.kitchen-nav [aria-current]{background:var(--primary);color:white}
+.kitchen-nav [aria-current]:hover{background:var(--primary)}
+.kitchen-board,.kitchen-columns section{min-width:0}
+.kitchen-head,.kitchen-info,.kitchen h3,.kitchen-columns h2{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.kitchen h1,.kitchen h3,.kitchen-columns h2,.kitchen ul{margin:0}
+.kitchen h1{font-size:clamp(2rem,4vw,3rem)}
+.kitchen-info,.kitchen small,.kitchen-empty{font-size:.875rem;color:var(--muted)}
+.kitchen-info{margin:12px 0 24px}
+.kitchen-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kitchen-columns h2{font-size:1.125rem;margin-bottom:12px}
+.kitchen-columns h2 small{background:white;padding:5px 10px;border-radius:20px}
+.kitchen-empty,.kitchen-history,.kitchen .order-card{border:1px solid var(--border);border-radius:16px;padding:16px}
+.kitchen-empty{border-style:dashed;text-align:center;margin:0}
+.kitchen .order-card{margin-bottom:14px;box-shadow:0 4px 14px #30170008}
+.kitchen [data-order-status=PENDING]{border-top:4px solid var(--primary)}
+.kitchen [data-order-status=READY]{border-top:4px solid #33764a}
+.kitchen h3{font-size:1.125rem}
+.kitchen h3 small{color:var(--primary)}
+.kitchen ul{list-style:none;padding:0;margin:12px 0}
+.kitchen li{border-top:1px solid var(--border);padding:10px 0}
+.kitchen li small{display:block;margin-top:3px;white-space:pre-line}
+.kitchen-note{background:#fff1d7;padding:10px;border-radius:10px;white-space:pre-wrap}
+.kitchen-action label{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:10px}
+#order-dashboard .kitchen-action input[type=number]{flex:0 0 70px;width:70px;min-width:0;max-width:70px;padding:8px;border-radius:10px;border:1px solid var(--border)}
+.kitchen-action input[type=checkbox]{width:20px;height:20px}
+.kitchen-action .btn{width:100%}
+.kitchen .order-card>a{display:block;text-align:center;font-size:.875rem;padding:10px 0 0}
+.kitchen-history{margin-top:24px}
+@media(max-width:900px){.kitchen-columns{grid-template-columns:1fr}}
+@media(max-width:1100px){.kitchen{grid-template-columns:100%;margin:16px auto;width:92%}.kitchen-nav{padding:12px;background:white;border-radius:14px}}
+
+.kitchen-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kitchen-buttons .kitchen-action{display:contents}
+.kitchen-buttons label,.kitchen-buttons .btn:only-of-type{grid-column:1/-1}
+.kitchen-buttons:has(.kitchen-reject) .btn{grid-column:auto;padding-inline:8px}
+.kitchen-buttons label{margin-bottom:2px}

@@ -1,0 +1,27 @@
+Options -Indexes
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    <FilesMatch "(?i)\.(css|js|png|jpe?g|webp|svg|ico|woff2?)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+    <Files "service-worker.js">
+        Header set Cache-Control "no-cache"
+    </Files>
+    <Files "offline.js">
+        Header set Cache-Control "no-cache"
+    </Files>
+</IfModule>
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
+</IfModule>
+RewriteEngine On
+RewriteRule ^(?:config|includes|database|storage|tests|docs|bin|vendor|var|\.git)(?:/|$) - [F,NC]
+RewriteCond %{HTTP_HOST} ^(www\.)?balsiukebabai\.lt$ [NC]
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://balsiukebabai.lt%{REQUEST_URI} [R=308,L]
+<FilesMatch "(?i)\.(sql|md|log|json|env|bak)$">
+    Require all denied
+</FilesMatch>
+<Files "composer.lock">
+    Require all denied
+</Files>

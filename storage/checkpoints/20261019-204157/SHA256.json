@@ -1,0 +1,12 @@
+﻿[
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "6BDA5AAF89D2647CA25A63C7CFE52FB22F7A0E452F7F7FD0043A3EB8BF3F7A20",
+        "Path":  "C:\\xampp\\htdocs\\balsiu-kebabai\\storage\\checkpoints\\20261019-204157\\source.zip"
+    },
+    {
+        "Algorithm":  "SHA256",
+        "Hash":  "2A2247C4A6555800662756E23448CADFC6469585DC33EB2816277C522A2C2310",
+        "Path":  "C:\\xampp\\htdocs\\balsiu-kebabai\\storage\\checkpoints\\20261019-204157\\database.sql"
+    }
+]

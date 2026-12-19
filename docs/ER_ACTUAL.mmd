@@ -1,0 +1,176 @@
+erDiagram
+    admins {
+        int id PK
+        varchar username
+        varchar password
+    }
+    allergens {
+        int id PK
+        varchar name
+    }
+    categories {
+        int id PK
+        varchar name
+        int sort_order
+    }
+    modifier_groups {
+        int id PK
+        varchar name
+        enum selection_type
+        int min_selected
+        int max_selected
+        tinyint is_active
+    }
+    modifier_options {
+        int id PK
+        int group_id FK
+        varchar name
+        decimal price_delta
+        tinyint is_active
+        enum availability
+    }
+    modifier_groups ||--o{ modifier_options : group_id
+    modifier_option_allergens {
+        int option_id PK,FK
+        int allergen_id PK,FK
+    }
+    modifier_options ||--o{ modifier_option_allergens : option_id
+    allergens ||--o{ modifier_option_allergens : allergen_id
+    opening_exceptions {
+        date day PK
+        time opens
+        time closes
+        tinyint is_closed
+        varchar note
+    }
+    opening_hours {
+        tinyint weekday PK
+        time opens
+        time closes
+        tinyint is_closed
+    }
+    orders {
+        int id PK
+        varchar customer_name
+        varchar customer_phone
+        datetime pickup_time
+        varchar payment_method
+        varchar status
+        decimal total_price
+        timestamp created_at
+        varchar public_number
+        enum payment_status
+        varchar customer_note
+        varchar pickup_type
+        datetime requested_pickup_at
+        datetime accepted_at
+        int estimated_prep_minutes
+        datetime estimated_ready_at
+        datetime ready_at
+        datetime completed_at
+        char tracking_token_hash
+        char idempotency_key
+        int version
+        timestamp updated_at
+        datetime anonymized_at
+    }
+    order_items {
+        int id PK
+        int order_id FK
+        int product_id FK
+        varchar product_name
+        int quantity
+        decimal price
+        text options
+        varchar variant_name
+        decimal base_unit_price
+        decimal unit_price
+        decimal line_total
+    }
+    orders ||--o{ order_items : order_id
+    products |o--o{ order_items : product_id
+    order_item_options {
+        int id PK
+        int order_item_id FK
+        varchar group_name
+        varchar option_name
+        int quantity
+        decimal unit_price_delta
+    }
+    order_items ||--o{ order_item_options : order_item_id
+    order_status_history {
+        int id PK
+        int order_id FK
+        varchar from_status
+        varchar to_status
+        int staff_user_id FK
+        varchar reason
+        timestamp created_at
+    }
+    orders ||--o{ order_status_history : order_id
+    staff_users |o--o{ order_status_history : staff_user_id
+    pickup_slots {
+        int id PK
+        datetime starts_at
+        int reserved
+    }
+    products {
+        int id PK
+        int category_id FK
+        varchar name
+        text description
+        decimal price
+        varchar image
+        tinyint is_active
+        timestamp created_at
+        varchar menu_key
+        enum availability
+    }
+    categories ||--o{ products : category_id
+    product_allergens {
+        int product_id PK,FK
+        int allergen_id PK,FK
+    }
+    products ||--o{ product_allergens : product_id
+    allergens ||--o{ product_allergens : allergen_id
+    product_modifier_groups {
+        int product_id PK,FK
+        int group_id PK,FK
+    }
+    products ||--o{ product_modifier_groups : product_id
+    modifier_groups ||--o{ product_modifier_groups : group_id
+    product_variants {
+        int id PK
+        int product_id FK
+        varchar name
+        decimal price
+        tinyint is_active
+        enum availability
+        int sort_order
+    }
+    products ||--o{ product_variants : product_id
+    schema_migrations {
+        varchar version PK
+        char checksum
+        timestamp applied_at
+    }
+    settings {
+        varchar setting_key PK
+        text setting_value
+    }
+    staff_users {
+        int id PK
+        varchar username
+        varchar password_hash
+        enum role
+        tinyint is_active
+        int session_version
+        timestamp created_at
+        timestamp updated_at
+    }
+    variant_allergens {
+        int variant_id PK,FK
+        int allergen_id PK,FK
+    }
+    product_variants ||--o{ variant_allergens : variant_id
+    allergens ||--o{ variant_allergens : allergen_id

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <defs>
+    <pattern id="bread" width="32" height="30" patternUnits="userSpaceOnUse"><rect width="32" height="30" fill="#eec889"/><path d="M4 9l6 2m12 11l4-3" stroke="#be823e" stroke-width="2" stroke-linecap="round"/></pattern>
+    <linearGradient id="wrap" x2="1" y2="1"><stop stop-color="#ffefd0"/><stop offset="1" stop-color="#dca864"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#263d23" flood-opacity=".18"/></filter>
+  </defs>
+  <rect width="600" height="600" rx="32" fill="#e8edde"/>
+  <circle cx="304" cy="276" r="229" fill="none" stroke="#ced7bc" stroke-width="1"/>
+  <circle cx="304" cy="276" r="209" fill="#dce3cd"/>
+  <g filter="url(#shadow)"><circle cx="300" cy="284" r="183" fill="#faf7ed"/><circle cx="300" cy="284" r="157" fill="none" stroke="#e0ddca" stroke-width="2"/></g>
+  <g transform="rotate(28 300 290)" filter="url(#shadow)">
+    <path d="M213 179Q207 143 300 141Q390 145 387 183L356 420Q303 457 249 420Z" fill="url(#bread)" stroke="#cf9b57" stroke-width="3"/>
+    <ellipse cx="300" cy="181" rx="86" ry="60" fill="#854c27"/>
+    <path d="M220 168q-16-26 17-31q10-30 32-6q29-31 43-3q29-29 43 2q32-10 31 19q23 20-4 36q-7 25-25 12q-11 29-36 3q-29 16-42-7q-31 18-35-7q-30 8-24-18" fill="#548943"/>
+    <path d="M236 157q13-12 22 8m35-25q-7 17 8 22m31-22q-1 16 16 19m17 11q-17 1-17 21" fill="none" stroke="#87ab54" stroke-width="9" stroke-linecap="round"/>
+    <path d="M239 178l45-21l18 19l-49 20zm64 9l47-24l17 23l-53 21zm-33 29l32-21l23 22l-48 22z" fill="#a46133" stroke="#7d4425" stroke-width="3"/>
+    <g fill="#d75838" stroke="#ab3d25" stroke-width="3"><path d="M238 168a27 27 0 0 1 51-9l-26 15z"/><path d="M318 178a28 28 0 0 1 45 26l-30-9z"/></g>
+    <g fill="#b5c989" stroke="#668e46" stroke-width="5"><ellipse cx="242" cy="196" rx="18" ry="11"/><ellipse cx="330" cy="151" rx="19" ry="11"/></g>
+    <g fill="none" stroke="#dbacb8" stroke-width="4"><ellipse cx="289" cy="156" rx="19" ry="10"/><ellipse cx="307" cy="201" rx="22" ry="12"/></g>
+    <path d="M240 181q23 11 43-3t57 1m-72 24q21-7 52 9" fill="none" stroke="#fff2d7" stroke-width="7" stroke-linecap="round"/>
+    <path d="M214 210Q253 238 301 228Q342 234 385 211L357 419Q304 451 249 419Z" fill="url(#wrap)"/>
+    <path d="M221 237l146 114m-139-65l128 97m-121-48l117 82" stroke="#c69757" stroke-width="7" opacity=".5"/>
+    <path d="M238 337Q300 360 369 337L356 421Q302 451 250 421Z" fill="#f8f4e7"/>
+    <path d="M241 348q63 23 125-1m-119 46q60 21 113-2" fill="none" stroke="#ddd7c5" stroke-width="2"/>
+    <circle cx="304" cy="388" r="23" fill="#234934"/><text x="304" y="395" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#f1d7a4">BK</text>
+  </g>
+  <g transform="translate(453 392)"><circle r="43" fill="#fcf8ed" stroke="#d9d8c8" stroke-width="5"/><circle r="33" fill="#f1d5a0"/><path d="M-18 0q17-18 35 0m-28 12l20-5" stroke="#7c9755" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+  <g fill="#537b41"><path d="M100 362q-43-28-19-45q30 2 19 45"/><path d="M102 363q-5-44 23-38q11 27-23 38"/><path d="M463 129q-35-28-9-40q22 9 9 40"/></g>
+  <g fill="#ad713a"><ellipse cx="156" cy="145" rx="4" ry="2" transform="rotate(30 156 145)"/><ellipse cx="427" cy="256" rx="4" ry="2"/><ellipse cx="177" cy="440" rx="4" ry="2"/></g>
+  <text x="42" y="55" font-family="Arial,sans-serif" font-size="11" letter-spacing="3" fill="#476042">SKONIUI GERA VIETA</text>
+</svg>

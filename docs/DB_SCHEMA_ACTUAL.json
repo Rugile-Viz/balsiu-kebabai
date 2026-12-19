@@ -1,0 +1,1551 @@
+{
+    "database": "balsiu_kebabai",
+    "server": "10.4.32-MariaDB",
+    "tables": {
+        "admins": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                },
+                {
+                    "COLUMN_NAME": "username",
+                    "COLUMN_TYPE": "varchar(100)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "UNI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "password",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "id"
+                },
+                {
+                    "INDEX_NAME": "username",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "username"
+                }
+            ],
+            "foreign_keys": [],
+            "rows": 1
+        },
+        "allergens": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                },
+                {
+                    "COLUMN_NAME": "name",
+                    "COLUMN_TYPE": "varchar(150)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "UNI",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "name",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "name"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "id"
+                }
+            ],
+            "foreign_keys": [],
+            "rows": 0
+        },
+        "categories": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                },
+                {
+                    "COLUMN_NAME": "name",
+                    "COLUMN_TYPE": "varchar(100)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "sort_order",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "0",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "id"
+                }
+            ],
+            "foreign_keys": [],
+            "rows": 6
+        },
+        "modifier_groups": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                },
+                {
+                    "COLUMN_NAME": "name",
+                    "COLUMN_TYPE": "varchar(100)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "selection_type",
+                    "COLUMN_TYPE": "enum('SINGLE','MULTIPLE')",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "'SINGLE'",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "min_selected",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "0",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "max_selected",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "1",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "is_active",
+                    "COLUMN_TYPE": "tinyint(4)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "1",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "id"
+                }
+            ],
+            "foreign_keys": [],
+            "rows": 2
+        },
+        "modifier_options": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                },
+                {
+                    "COLUMN_NAME": "group_id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "MUL",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "name",
+                    "COLUMN_TYPE": "varchar(150)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "price_delta",
+                    "COLUMN_TYPE": "decimal(10,2)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "0.00",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "is_active",
+                    "COLUMN_TYPE": "tinyint(4)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "1",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "availability",
+                    "COLUMN_TYPE": "enum('AVAILABLE','SOLD_OUT')",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "'AVAILABLE'",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "group_id",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "group_id"
+                },
+                {
+                    "INDEX_NAME": "group_id",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 2,
+                    "COLUMN_NAME": "name"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "id"
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "CONSTRAINT_NAME": "modifier_options_ibfk_1",
+                    "COLUMN_NAME": "group_id",
+                    "REFERENCED_TABLE_NAME": "modifier_groups",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "UPDATE_RULE": "RESTRICT",
+                    "DELETE_RULE": "RESTRICT"
+                }
+            ],
+            "rows": 15
+        },
+        "modifier_option_allergens": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "option_id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "allergen_id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "allergen_id",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "allergen_id"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "option_id"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 2,
+                    "COLUMN_NAME": "allergen_id"
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "CONSTRAINT_NAME": "modifier_option_allergens_ibfk_1",
+                    "COLUMN_NAME": "option_id",
+                    "REFERENCED_TABLE_NAME": "modifier_options",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "UPDATE_RULE": "RESTRICT",
+                    "DELETE_RULE": "RESTRICT"
+                },
+                {
+                    "CONSTRAINT_NAME": "modifier_option_allergens_ibfk_2",
+                    "COLUMN_NAME": "allergen_id",
+                    "REFERENCED_TABLE_NAME": "allergens",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "UPDATE_RULE": "RESTRICT",
+                    "DELETE_RULE": "RESTRICT"
+                }
+            ],
+            "rows": 0
+        },
+        "opening_exceptions": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "day",
+                    "COLUMN_TYPE": "date",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "opens",
+                    "COLUMN_TYPE": "time",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "closes",
+                    "COLUMN_TYPE": "time",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "is_closed",
+                    "COLUMN_TYPE": "tinyint(4)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "1",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "note",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "''",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "day"
+                }
+            ],
+            "foreign_keys": [],
+            "rows": 0
+        },
+        "opening_hours": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "weekday",
+                    "COLUMN_TYPE": "tinyint(4)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "opens",
+                    "COLUMN_TYPE": "time",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "closes",
+                    "COLUMN_TYPE": "time",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "is_closed",
+                    "COLUMN_TYPE": "tinyint(4)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "1",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "weekday"
+                }
+            ],
+            "foreign_keys": [],
+            "rows": 7
+        },
+        "orders": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                },
+                {
+                    "COLUMN_NAME": "customer_name",
+                    "COLUMN_TYPE": "varchar(100)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "customer_phone",
+                    "COLUMN_TYPE": "varchar(30)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "pickup_time",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "payment_method",
+                    "COLUMN_TYPE": "varchar(50)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "status",
+                    "COLUMN_TYPE": "varchar(50)",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "'PENDING'",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "total_price",
+                    "COLUMN_TYPE": "decimal(10,2)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "created_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "current_timestamp()",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "public_number",
+                    "COLUMN_TYPE": "varchar(30)",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "UNI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "payment_status",
+                    "COLUMN_TYPE": "enum('UNPAID','PAID')",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "'UNPAID'",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "customer_note",
+                    "COLUMN_TYPE": "varchar(1000)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "''",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "pickup_type",
+                    "COLUMN_TYPE": "varchar(20)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "'SCHEDULED'",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "requested_pickup_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "accepted_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "estimated_prep_minutes",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "estimated_ready_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "ready_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "completed_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "tracking_token_hash",
+                    "COLUMN_TYPE": "char(64)",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "UNI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "idempotency_key",
+                    "COLUMN_TYPE": "char(64)",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "UNI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "version",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "1",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "updated_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "current_timestamp()",
+                    "COLUMN_KEY": "",
+                    "EXTRA": "on update current_timestamp()"
+                },
+                {
+                    "COLUMN_NAME": "anonymized_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "id"
+                },
+                {
+                    "INDEX_NAME": "unique_idempotency_key",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "idempotency_key"
+                },
+                {
+                    "INDEX_NAME": "unique_public_number",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "public_number"
+                },
+                {
+                    "INDEX_NAME": "unique_tracking_token_hash",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "tracking_token_hash"
+                }
+            ],
+            "foreign_keys": [],
+            "rows": 0
+        },
+        "order_items": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                },
+                {
+                    "COLUMN_NAME": "order_id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "MUL",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "product_id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "MUL",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "product_name",
+                    "COLUMN_TYPE": "varchar(150)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "quantity",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "price",
+                    "COLUMN_TYPE": "decimal(10,2)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "options",
+                    "COLUMN_TYPE": "text",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "variant_name",
+                    "COLUMN_TYPE": "varchar(150)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "''",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "base_unit_price",
+                    "COLUMN_TYPE": "decimal(10,2)",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "unit_price",
+                    "COLUMN_TYPE": "decimal(10,2)",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "line_total",
+                    "COLUMN_TYPE": "decimal(10,2)",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "fk_order_items_product",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "product_id"
+                },
+                {
+                    "INDEX_NAME": "idx_order_id",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "order_id"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "id"
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "CONSTRAINT_NAME": "fk_order_items_order",
+                    "COLUMN_NAME": "order_id",
+                    "REFERENCED_TABLE_NAME": "orders",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "UPDATE_RULE": "RESTRICT",
+                    "DELETE_RULE": "RESTRICT"
+                },
+                {
+                    "CONSTRAINT_NAME": "fk_order_items_product",
+                    "COLUMN_NAME": "product_id",
+                    "REFERENCED_TABLE_NAME": "products",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "UPDATE_RULE": "RESTRICT",
+                    "DELETE_RULE": "SET NULL"
+                }
+            ],
+            "rows": 0
+        },
+        "order_item_options": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                },
+                {
+                    "COLUMN_NAME": "order_item_id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "MUL",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "group_name",
+                    "COLUMN_TYPE": "varchar(100)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "option_name",
+                    "COLUMN_TYPE": "varchar(150)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "quantity",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "1",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "unit_price_delta",
+                    "COLUMN_TYPE": "decimal(10,2)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "order_item_id",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "order_item_id"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "id"
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "CONSTRAINT_NAME": "order_item_options_ibfk_1",
+                    "COLUMN_NAME": "order_item_id",
+                    "REFERENCED_TABLE_NAME": "order_items",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "UPDATE_RULE": "RESTRICT",
+                    "DELETE_RULE": "RESTRICT"
+                }
+            ],
+            "rows": 0
+        },
+        "order_status_history": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                },
+                {
+                    "COLUMN_NAME": "order_id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "MUL",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "from_status",
+                    "COLUMN_TYPE": "varchar(30)",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "to_status",
+                    "COLUMN_TYPE": "varchar(30)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "staff_user_id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "MUL",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "reason",
+                    "COLUMN_TYPE": "varchar(1000)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "''",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "created_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "current_timestamp()",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "history_order",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "order_id"
+                },
+                {
+                    "INDEX_NAME": "history_order",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 2,
+                    "COLUMN_NAME": "created_at"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "id"
+                },
+                {
+                    "INDEX_NAME": "staff_user_id",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "staff_user_id"
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "CONSTRAINT_NAME": "order_status_history_ibfk_1",
+                    "COLUMN_NAME": "order_id",
+                    "REFERENCED_TABLE_NAME": "orders",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "UPDATE_RULE": "RESTRICT",
+                    "DELETE_RULE": "RESTRICT"
+                },
+                {
+                    "CONSTRAINT_NAME": "order_status_history_ibfk_2",
+                    "COLUMN_NAME": "staff_user_id",
+                    "REFERENCED_TABLE_NAME": "staff_users",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "UPDATE_RULE": "RESTRICT",
+                    "DELETE_RULE": "SET NULL"
+                }
+            ],
+            "rows": 0
+        },
+        "pickup_slots": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                },
+                {
+                    "COLUMN_NAME": "starts_at",
+                    "COLUMN_TYPE": "datetime",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "UNI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "reserved",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "0",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "id"
+                },
+                {
+                    "INDEX_NAME": "starts_at",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "starts_at"
+                }
+            ],
+            "foreign_keys": [],
+            "rows": 0
+        },
+        "products": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                },
+                {
+                    "COLUMN_NAME": "category_id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "MUL",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "name",
+                    "COLUMN_TYPE": "varchar(150)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "description",
+                    "COLUMN_TYPE": "text",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "price",
+                    "COLUMN_TYPE": "decimal(10,2)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "image",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "is_active",
+                    "COLUMN_TYPE": "tinyint(1)",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "1",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "created_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "current_timestamp()",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "menu_key",
+                    "COLUMN_TYPE": "varchar(100)",
+                    "IS_NULLABLE": "YES",
+                    "COLUMN_DEFAULT": "NULL",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "availability",
+                    "COLUMN_TYPE": "enum('AVAILABLE','SOLD_OUT')",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "'AVAILABLE'",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "idx_category_id",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "category_id"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "id"
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "CONSTRAINT_NAME": "fk_products_category",
+                    "COLUMN_NAME": "category_id",
+                    "REFERENCED_TABLE_NAME": "categories",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "UPDATE_RULE": "RESTRICT",
+                    "DELETE_RULE": "RESTRICT"
+                }
+            ],
+            "rows": 37
+        },
+        "product_allergens": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "product_id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "allergen_id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "allergen_id",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "allergen_id"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "product_id"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 2,
+                    "COLUMN_NAME": "allergen_id"
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "CONSTRAINT_NAME": "product_allergens_ibfk_1",
+                    "COLUMN_NAME": "product_id",
+                    "REFERENCED_TABLE_NAME": "products",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "UPDATE_RULE": "RESTRICT",
+                    "DELETE_RULE": "RESTRICT"
+                },
+                {
+                    "CONSTRAINT_NAME": "product_allergens_ibfk_2",
+                    "COLUMN_NAME": "allergen_id",
+                    "REFERENCED_TABLE_NAME": "allergens",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "UPDATE_RULE": "RESTRICT",
+                    "DELETE_RULE": "RESTRICT"
+                }
+            ],
+            "rows": 0
+        },
+        "product_modifier_groups": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "product_id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "group_id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "group_id",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "group_id"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "product_id"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 2,
+                    "COLUMN_NAME": "group_id"
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "CONSTRAINT_NAME": "product_modifier_groups_ibfk_1",
+                    "COLUMN_NAME": "product_id",
+                    "REFERENCED_TABLE_NAME": "products",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "UPDATE_RULE": "RESTRICT",
+                    "DELETE_RULE": "RESTRICT"
+                },
+                {
+                    "CONSTRAINT_NAME": "product_modifier_groups_ibfk_2",
+                    "COLUMN_NAME": "group_id",
+                    "REFERENCED_TABLE_NAME": "modifier_groups",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "UPDATE_RULE": "RESTRICT",
+                    "DELETE_RULE": "RESTRICT"
+                }
+            ],
+            "rows": 50
+        },
+        "product_variants": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                },
+                {
+                    "COLUMN_NAME": "product_id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "MUL",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "name",
+                    "COLUMN_TYPE": "varchar(150)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "price",
+                    "COLUMN_TYPE": "decimal(10,2)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "is_active",
+                    "COLUMN_TYPE": "tinyint(4)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "1",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "availability",
+                    "COLUMN_TYPE": "enum('AVAILABLE','SOLD_OUT')",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "'AVAILABLE'",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "sort_order",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "0",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "id"
+                },
+                {
+                    "INDEX_NAME": "product_id",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "product_id"
+                },
+                {
+                    "INDEX_NAME": "product_id",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 2,
+                    "COLUMN_NAME": "name"
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "CONSTRAINT_NAME": "product_variants_ibfk_1",
+                    "COLUMN_NAME": "product_id",
+                    "REFERENCED_TABLE_NAME": "products",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "UPDATE_RULE": "RESTRICT",
+                    "DELETE_RULE": "RESTRICT"
+                }
+            ],
+            "rows": 22
+        },
+        "schema_migrations": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "version",
+                    "COLUMN_TYPE": "varchar(150)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "checksum",
+                    "COLUMN_TYPE": "char(64)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "applied_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "current_timestamp()",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "version"
+                }
+            ],
+            "foreign_keys": [],
+            "rows": 9
+        },
+        "settings": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "setting_key",
+                    "COLUMN_TYPE": "varchar(100)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "setting_value",
+                    "COLUMN_TYPE": "text",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "setting_key"
+                }
+            ],
+            "foreign_keys": [],
+            "rows": 19
+        },
+        "staff_users": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": "auto_increment"
+                },
+                {
+                    "COLUMN_NAME": "username",
+                    "COLUMN_TYPE": "varchar(100)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "UNI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "password_hash",
+                    "COLUMN_TYPE": "varchar(255)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "role",
+                    "COLUMN_TYPE": "enum('ADMIN','STAFF')",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "'STAFF'",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "is_active",
+                    "COLUMN_TYPE": "tinyint(4)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "1",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "session_version",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "1",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "created_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "current_timestamp()",
+                    "COLUMN_KEY": "",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "updated_at",
+                    "COLUMN_TYPE": "timestamp",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": "current_timestamp()",
+                    "COLUMN_KEY": "",
+                    "EXTRA": "on update current_timestamp()"
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "id"
+                },
+                {
+                    "INDEX_NAME": "username",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "username"
+                }
+            ],
+            "foreign_keys": [],
+            "rows": 1
+        },
+        "variant_allergens": {
+            "engine": "InnoDB",
+            "columns": [
+                {
+                    "COLUMN_NAME": "variant_id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                },
+                {
+                    "COLUMN_NAME": "allergen_id",
+                    "COLUMN_TYPE": "int(11)",
+                    "IS_NULLABLE": "NO",
+                    "COLUMN_DEFAULT": null,
+                    "COLUMN_KEY": "PRI",
+                    "EXTRA": ""
+                }
+            ],
+            "indexes": [
+                {
+                    "INDEX_NAME": "allergen_id",
+                    "NON_UNIQUE": 1,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "allergen_id"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 1,
+                    "COLUMN_NAME": "variant_id"
+                },
+                {
+                    "INDEX_NAME": "PRIMARY",
+                    "NON_UNIQUE": 0,
+                    "SEQ_IN_INDEX": 2,
+                    "COLUMN_NAME": "allergen_id"
+                }
+            ],
+            "foreign_keys": [
+                {
+                    "CONSTRAINT_NAME": "variant_allergens_ibfk_1",
+                    "COLUMN_NAME": "variant_id",
+                    "REFERENCED_TABLE_NAME": "product_variants",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "UPDATE_RULE": "RESTRICT",
+                    "DELETE_RULE": "RESTRICT"
+                },
+                {
+                    "CONSTRAINT_NAME": "variant_allergens_ibfk_2",
+                    "COLUMN_NAME": "allergen_id",
+                    "REFERENCED_TABLE_NAME": "allergens",
+                    "REFERENCED_COLUMN_NAME": "id",
+                    "UPDATE_RULE": "RESTRICT",
+                    "DELETE_RULE": "RESTRICT"
+                }
+            ],
+            "rows": 0
+        }
+    }
+}

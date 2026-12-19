@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" role="img" aria-label="Produkto nuotrauka ruošiama">
+  <rect width="400" height="250" fill="#fff5ef"/>
+  <circle cx="200" cy="104" r="56" fill="#ffffff" stroke="#d35400" stroke-width="5"/>
+  <circle cx="200" cy="104" r="40" fill="none" stroke="#e6e6e6" stroke-width="3"/>
+  <text x="200" y="199" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#666666">Nuotrauka ruošiama</text>
+</svg>

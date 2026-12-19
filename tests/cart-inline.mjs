@@ -1,0 +1,52 @@
+import {chromium} from '../storage/audit-tools/node_modules/playwright/index.mjs';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+try {
+ const page=await browser.newPage({viewport:{width:375,height:820}});
+ page.setDefaultTimeout(4500);
+ page.on('pageerror',e=>console.log(e.message));
+ await page.goto('http://127.0.0.1:8092/menu.php?lang=lt');
+ const dialog=page.locator('dialog[open]');
+ for(const id of [27,48]){
+  await page.locator('[data-dialog="product-'+id+'"]').first().click();
+  if(id===27)await dialog.getByLabel('Kečupas').check();
+  await dialog.locator('.modal-add').click();
+  await dialog.waitFor({state:'hidden'});
+ }
+ await page.locator('.floating-cart').click();
+ await page.waitForURL('**/cart.php');
+ let reloads=0;
+ page.on('framenavigated',()=>reloads++);
+ const rows=page.locator('tbody tr');
+ const first=rows.first();
+ const done=()=>page.locator('main[aria-busy=true]').waitFor({state:'detached'});
+ const total=page.locator('[data-cart-total]');
+ const initial=await total.innerText();
+ await first.locator('[value=increase]').evaluate(b=>{b.click();b.click();b.click()});
+ await done();
+ assert.equal(await page.locator('main [data-cart-count]').innerText(),'5');
+ assert.notEqual(await total.innerText(),initial);
+ await first.locator('[value=decrease]').click();
+ await done();
+ await first.locator('.quantity-form [name=quantity]').fill('2');
+ await done();
+ await first.locator('[data-dialog]').click();
+ assert.equal(await dialog.locator('[name=quantity]').inputValue(),'2');
+ await dialog.getByLabel('Garstyčių').check();
+ await dialog.locator('[name=item_note]').fill('Be svogūnų');
+ await dialog.locator('.modal-add').click();
+ await done();
+ assert((await first.innerText()).includes('garstyčių'));
+ await first.locator('[data-dialog]').click();
+ assert(await dialog.getByLabel('Garstyčių').isChecked());
+ assert.equal(await dialog.locator('[name=item_note]').inputValue(),'Be svogūnų');
+ await dialog.locator('.dialog-close').first().click();
+ await first.locator('[value=remove]').click();
+ await done();
+ assert.equal(await rows.count(),1);
+ await page.locator('[value=clear]').click();
+ await done();
+ assert(await page.locator('.empty-state').isVisible());
+ assert.equal(reloads,0);
+ console.log('PASS inline quantity, totals, position, re-edit, remove and clear without navigation');
+}finally{await browser.close()}

@@ -1,0 +1,67 @@
+﻿[
+    {
+        "test":  "admin.php",
+        "exit":  0,
+        "output":  "PASS: protected routes, login/logout, CSRF, categories add/edit, products add/edit/hide/activate, orders, all statuses, validation, HTML escaping, 404s"
+    },
+    {
+        "test":  "cart.php",
+        "exit":  0,
+        "output":  "PASS HTTP: add, repeat add, +, -, update, remove, clear, zero, limits, counts, totals, redirect refresh, checkout, invalid ID/quantity, POST price, CSRF\nPASS DB: changed price, inactive product, monetary total; all DB test changes rolled back"
+    },
+    {
+        "test":  "checkout.php",
+        "exit":  0,
+        "output":  "PASS: checkout validation, CSRF, real order/items, DB price, confirmation ownership, replay, empty cart"
+    },
+    {
+        "test":  "checkpoint.php",
+        "exit":  0,
+        "output":  "PASS: checkpoint restored into disposable DB; 21 tables, column lists and row counts match; all table checksums equal the main DB (business data unchanged)."
+    },
+    {
+        "test":  "configurations.php",
+        "exit":  0,
+        "output":  "PASS: distinct configurations, merging, server price, invalid/missing options, sold out"
+    },
+    {
+        "test":  "deployment.php",
+        "exit":  0,
+        "output":  "PASS: actual Apache no-store on dynamic/admin/API; PWA assets HTTP 200; config/includes/database/tests/storage/var/docs JSON and checkpoint ZIP blocked (read-only deployment probes)."
+    },
+    {
+        "test":  "install.php",
+        "exit":  0,
+        "output":  "PASS: fresh SQL import, five tables, six products, three foreign keys, password hashing"
+    },
+    {
+        "test":  "lifecycle.php",
+        "exit":  1,
+        "output":  "PASS customer HTTP checkout -\u003e PENDING/UNPAID\nPASS configured size/options and DB prices preserved in order/item/option snapshots\nPASS approval without estimate rejected\nPASS STAFF HTTP -\u003e ACCEPTED; customer tracking matches\nPASS stale concurrent update rejected\nPASS STAFF HTTP -\u003e PREPARING; customer tracking matches\nPASS STAFF HTTP -\u003e READY; customer tracking matches\nPASS STAFF HTTP -\u003e COMPLETED; customer tracking matches\nKNOWN GAP: COMPLETED remains UNPAID; no implemented payment-at-pickup confirmation action. Full paid lifecycle FAIL.\nPASS 4 history events and terminal state protection\nPASS no-store dynamic/customer/admin/API responses\nOBSERVATION guest staff API: HTTP 200 after redirect to http://127.0.0.1:8091/admin/login.php (HTML login, not JSON 401)"
+    },
+    {
+        "test":  "migrations.php",
+        "exit":  0,
+        "output":  "PASS: actual migration runner on disposable fresh DB: 9 migrations, 21 tables, 16 FK, matching column lists; repeat is idempotent; ordering OFF, unconfirmed hours, no invented allergens."
+    },
+    {
+        "test":  "pages.php",
+        "exit":  0,
+        "output":  "PASS: public pages, 10 unique local links/assets, main/h1, image alt, input labels (not W3C validation)"
+    },
+    {
+        "test":  "pickup.php",
+        "exit":  0,
+        "output":  "PASS: capacity, online off, closed hours; rolled back"
+    },
+    {
+        "test":  "roles.php",
+        "exit":  0,
+        "output":  "PASS: STAFF permissions, session revoke, inactivity and absolute expiry"
+    },
+    {
+        "test":  "security.php",
+        "exit":  0,
+        "output":  "PASS: private files blocked; login rate limit persists across new sessions"
+    }
+]

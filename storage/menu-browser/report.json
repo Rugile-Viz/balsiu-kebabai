@@ -1,0 +1,71 @@
+{
+  "checks": [
+    "LT default",
+    "27 current menu cards (excluding retained demo fixtures)",
+    "EN persists after reload",
+    "Card opens native accessible dialog",
+    "Required selections gate Add",
+    "Escape closes only allergen popup",
+    "No invented allergens for wrap without supplier data",
+    "Escape closes only allergen popup",
+    "Sauce and extra allergens",
+    "Escape closes only allergen popup",
+    "Removing cheese updates allergens",
+    "Small chicken displayed 5.60",
+    "Stix + quantity displayed 12.40",
+    "Complete configuration enables Add",
+    "Escape closes dialog",
+    "Dialog close restores focus",
+    "Server cart agrees with displayed total",
+    "EN configured cart names",
+    "Cart has selected-product thumbnail",
+    "Compact cart quantity input",
+    "Edit modal restores quantity",
+    "Edit modal restores selected meat",
+    "Edit modal restores extras",
+    "Edited extras update live total",
+    "Save replaces cart line with server-priced configuration",
+    "Cart fits 320px viewport",
+    "Floating cart visible",
+    "Switch back to LT",
+    "Menu fits viewport 320",
+    "Menu fits viewport 375",
+    "Menu fits viewport 768",
+    "Menu fits viewport 1440",
+    "Mobile sticky Add visible",
+    "Category active after navigation",
+    "Checkout EN",
+    "No dynamic responses in Cache Storage",
+    "Offline fallback follows EN preference",
+    "Offline fallback has no order form",
+    "Admin bilingual fields visible",
+    "Admin upload preview",
+    "Admin EN customer modal preview",
+    "No JavaScript runtime errors"
+  ],
+  "errors": [],
+  "screenshots": [
+    "modal-en-375.png",
+    "menu-lt-320.png",
+    "menu-lt-375.png",
+    "menu-lt-768.png",
+    "menu-lt-1440.png"
+  ],
+  "accessibility": [],
+  "cache": [
+    {
+      "key": "balsiu-static-v9",
+      "urls": [
+        "http://127.0.0.1:8091/offline.html",
+        "http://127.0.0.1:8091/js/offline.js",
+        "http://127.0.0.1:8091/images/icon-512.png",
+        "http://127.0.0.1:8091/images/icon-192.png",
+        "http://127.0.0.1:8091/css/style.css",
+        "http://127.0.0.1:8091/css/ordering.css",
+        "http://127.0.0.1:8091/js/main.js",
+        "http://127.0.0.1:8091/js/menu.js",
+        "http://127.0.0.1:8091/images/logo.png"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+﻿[
+    {
+        "test":  "admin.php",
+        "exit":  0,
+        "output":  "PASS: protected routes, login/logout, CSRF, categories add/edit, products add/edit/hide/activate, orders, all statuses, validation, HTML escaping, 404s"
+    },
+    {
+        "test":  "cart.php",
+        "exit":  0,
+        "output":  "PASS HTTP: add, repeat add, +, -, update, remove, clear, zero, limits, counts, totals, redirect refresh, checkout, invalid ID/quantity, POST price, CSRF\nPASS DB: changed price, inactive product, monetary total; all DB test changes rolled back"
+    },
+    {
+        "test":  "checkout.php",
+        "exit":  0,
+        "output":  "PASS: checkout validation, CSRF, real order/items, DB price, confirmation ownership, replay, empty cart"
+    },
+    {
+        "test":  "configurations.php",
+        "exit":  0,
+        "output":  "PASS: distinct configurations, merging, server price, invalid/missing options, sold out"
+    },
+    {
+        "test":  "install.php",
+        "exit":  0,
+        "output":  "PASS: fresh SQL import, five tables, six products, three foreign keys, password hashing"
+    },
+    {
+        "test":  "pages.php",
+        "exit":  0,
+        "output":  "PASS: public pages, 10 unique local links/assets, main/h1, image alt, input labels (not W3C validation)"
+    },
+    {
+        "test":  "pickup.php",
+        "exit":  0,
+        "output":  "PASS: capacity, online off, closed hours; rolled back"
+    },
+    {
+        "test":  "roles.php",
+        "exit":  0,
+        "output":  "PASS: STAFF permissions, session revoke, inactivity and absolute expiry"
+    },
+    {
+        "test":  "security.php",
+        "exit":  0,
+        "output":  "PASS: private files blocked; login rate limit persists across new sessions"
+    }
+]

@@ -1,0 +1,83 @@
+@startuml
+title Balsių Kebabai – Realized Development Deployment
+left to right direction
+skinparam shadowing false
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+
+node "devWorkstation : Windows PC\nC:/xampp" as Workstation <<device>> {
+  node "localClient : Web Browser\nlocalhost origin" as Browser <<executionEnvironment>> {
+    artifact "renderedApp : HTML / CSS / JavaScript\njs/main.js, images/*" as ClientApp <<artifact>>
+    artifact "pwaManifest : manifest.webmanifest\nstart_url ./index.php; display standalone" as Manifest <<artifact>>
+    node "appWorker : Service Worker\nscope /balsiu-kebabai/" as Worker <<executionEnvironment>> {
+      artifact "workerScript : service-worker.js" as WorkerScript <<artifact>>
+    }
+    node "originCache : Cache Storage" as Cache <<executionEnvironment>> {
+      artifact "staticCache : balsiu-static-v2\noffline.html; css/style.css; js/main.js\nimages/logo.jpg; icon-192.png; icon-512.png" as StaticCache <<artifact>>
+    }
+  }
+
+  node "localWeb : Apache 2.4.58 (Win64)\nHTTP port 80" as Apache <<executionEnvironment>> {
+    artifact "apacheConfig : httpd.conf / httpd-xampp.conf\nDocumentRoot C:/xampp/htdocs\nproject .htaccess + private-directory .htaccess" as ApacheConfig <<artifact>>
+    artifact "publicAssets : css/*, js/*, images/*\nmanifest.webmanifest, service-worker.js, offline.html" as PublicAssets <<artifact>>
+    node "serverPhp : PHP 8.2.12\nApache module; PDO_MYSQL" as PHP <<executionEnvironment>> {
+      artifact "webApp : procedural PHP application\nindex.php, menu.php, cart.php, checkout.php\norder-success.php; admin/*.php\napi/orders.php; api/tracking.php; includes/*.php" as WebApp <<artifact>>
+      artifact "privateConfig : config/local.php\nAPP_ENV=development\nDB_HOST=127.0.0.1; DB_NAME=balsiu_kebabai" as PrivateConfig <<artifact>>
+    }
+  }
+
+  node "localDb : MariaDB 10.4.32\nTCP port 3306" as MariaDB <<executionEnvironment>> {
+    database "applicationDb : balsiu_kebabai\nInnoDB application tables" as AppDb <<artifact>>
+    database "isolatedTestDb : balsiu_kebabai_test\nseparate schema; same local DB engine" as TestDb <<artifact>>
+  }
+
+  node "localFilesystem : Windows File Storage" as Files <<executionEnvironment>> {
+    artifact "phpSessions : session files\nC:/xampp/tmp" as Sessions <<artifact>>
+    artifact "privateProjectFiles : protected directories\nconfig/, includes/, database/, tests/, storage/, var/\nvar/login-*.json; test tools and fixtures" as PrivateFiles <<artifact>>
+    artifact "databaseFiles : MariaDB data directory\nC:/xampp/mysql/data" as DbFiles <<artifact>>
+  }
+
+  node "localCli : PHP 8.2.12 CLI\non-demand commands" as CLI <<executionEnvironment>> {
+    artifact "cliTools : database/migrate.php\ndatabase/create-admin.php; tests/*.php\ntests/router.php (test server configuration)" as CliTools <<artifact>>
+  }
+}
+
+Browser -- Apache : HTTP over local TCP/80\nGET pages/assets + form POST\nfetch: dashboard 7 s / tracking 9 s\nPHPSESSID cookie; HTML / JSON responses
+PHP -- MariaDB : PDO_MYSQL\nMySQL protocol over TCP/IP\n127.0.0.1:3306
+CLI -- MariaDB : PDO_MYSQL / local TCP\nselected development or test schema
+PHP -- Files : local filesystem I/O\nsession files / private files
+MariaDB -- Files : local filesystem I/O\nInnoDB data files
+Worker -- Cache : Cache API\nexplicit static GET allowlist
+ClientApp ..> Worker : navigator.serviceWorker.register()
+WebApp ..> PHP : <<deploy>>
+WorkerScript ..> Worker : <<deploy>>
+
+note bottom of Browser
+One local browser deployment is shown, not a separate client machine.
+Normal browser UI or the same web app in standalone PWA mode.
+Manifest and worker code are deployed; installation and a live
+worker registration in a particular profile were not inspected.
+Worker execution is conditional on successful browser registration.
+end note
+
+note bottom of Cache
+Static GETs: network first, cached fallback.
+Dynamic navigation: network or offline.html, never a cached PHP response.
+API fetches are network-only; POST is not intercepted.
+No background sync, offline order queue or implemented push sender.
+end note
+
+note bottom of CLI
+Test configuration: PHP built-in server at 127.0.0.1:8091,
+APP_ENV=test, DB_NAME=balsiu_kebabai_test,
+tests/router.php; sessions in storage/test-sessions/.
+Endpoint did not respond during audit: no active test-server node is shown.
+end note
+
+legend bottom
+Instance names precede colons. Nested artifacts denote deployment/storage.
+Solid lines show communication or local I/O, not extra physical hosts.
+Dashed <<deploy>> arrows explicitly identify script deployment targets.
+No production hosting, remote infrastructure or native mobile application is implied.
+endlegend
+@enduml

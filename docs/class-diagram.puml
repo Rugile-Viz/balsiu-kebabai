@@ -1,0 +1,272 @@
+@startuml
+title Balsių Kebabai – Conceptual Class Diagram
+left to right direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+hide empty methods
+
+note as ImplementationNote
+Conceptual domain model. The current PHP implementation is primarily procedural.
+Operations denote implemented behavior, not existing PHP methods.
+Solid associations: persisted foreign keys (except session-owned cart lines).
+Dashed arrows: procedural dependencies, not persisted associations.
+? denotes nullable; {derived} denotes calculated data.
+end note
+
+package "Menu catalog" {
+  class Category <<persisted>> {
+    id : int
+    name : string
+    sort_order : int?
+    --
+    create(name, sortOrder)
+    edit(name, sortOrder)
+  }
+  class Product <<persisted>> {
+    id : int
+    name : string
+    description : text?
+    price : decimal
+    image : string?
+    is_active : bool?
+    availability : AVAILABLE | SOLD_OUT
+    --
+    create(details)
+    edit(details)
+    setVisibility(active)
+    setAvailability(value)
+    loadConfiguration()
+  }
+  class ProductVariant <<persisted>> {
+    id : int
+    name : string
+    price : decimal
+    is_active : bool
+    availability : AVAILABLE | SOLD_OUT
+    sort_order : int
+    --
+    create(details)
+    edit(details)
+    setAvailability(value)
+  }
+  class ModifierGroup <<persisted>> {
+    id : int
+    name : string
+    selection_type : SINGLE | MULTIPLE
+    min_selected : int
+    max_selected : int
+    is_active : bool
+    --
+    create(details)
+    edit(details)
+    assignToProduct(product)
+    unassignFromProduct(product)
+  }
+  class ModifierOption <<persisted>> {
+    id : int
+    name : string
+    price_delta : decimal
+    is_active : bool
+    availability : AVAILABLE | SOLD_OUT
+    --
+    create(details)
+    edit(details)
+    setAvailability(value)
+  }
+  class Allergen <<persisted>> {
+    id : int
+    name : string
+    --
+    create(name)
+    rename(name)
+    assignTo(subject)
+    unassignFrom(subject)
+  }
+}
+
+package "Guest cart (session arrays)" {
+  class Cart <<transient>> {
+    items : map<line_id, CartLine>
+    /count : int {derived}
+    /total : decimal {derived}
+    --
+    add(product, variant, options)
+    changeQuantity(lineId, quantity)
+    remove(lineId)
+    clear()
+    refresh()
+    calculateTotal()
+  }
+  class CartLine <<transient>> {
+    line_id : string
+    id : int [product ID]
+    variant_id : int?
+    selected_options : int[]
+    name : string
+    variant_name : string
+    options : array [option snapshots]
+    base_price : decimal
+    price : decimal
+    quantity : int
+    --
+    configureAndPrice(product, variant, options, quantity)
+    calculateLineTotal()
+  }
+}
+
+package "Orders and history" {
+  class Order <<persisted>> {
+    id : int
+    public_number : string?
+    customer_name : string
+    customer_phone : string
+    customer_note : string
+    pickup_time : datetime
+    requested_pickup_at : datetime?
+    status : string?
+    payment_method : string [PAY_AT_PICKUP in app]
+    payment_status : UNPAID | PAID
+    total_price : decimal
+    estimated_prep_minutes : int?
+    estimated_ready_at : datetime?
+    accepted_at : datetime?
+    ready_at : datetime?
+    completed_at : datetime?
+    --
+    place(cart, contact, pickupTime, note)
+    allowedTransitions()
+    changeStatus(next, reason, prepMinutes)
+    track(privateToken)
+  }
+  class OrderItem <<persisted snapshot>> {
+    id : int
+    product_name : string
+    variant_name : string
+    quantity : int
+    price : decimal
+    options : text?
+    base_unit_price : decimal?
+    unit_price : decimal?
+    line_total : decimal?
+    --
+    captureFrom(cartLine)
+    calculateLineTotal()
+  }
+  class OrderItemOption <<persisted snapshot>> {
+    id : int
+    group_name : string
+    option_name : string
+    quantity : int
+    unit_price_delta : decimal
+    --
+    captureFrom(selectedOption)
+  }
+  class OrderStatusHistory <<persisted>> {
+    id : int
+    from_status : string?
+    to_status : string
+    reason : string
+    created_at : timestamp
+    --
+    recordTransition(order, staff, reason)
+  }
+  class StaffUser <<persisted>> {
+    id : int
+    username : string
+    role : ADMIN | STAFF
+    is_active : bool
+    --
+    authenticate(username, password)
+    create(details)
+    editAccount(details)
+    resetPassword(password)
+    setRole(role)
+    setActive(active)
+  }
+}
+
+package "Pickup and business configuration" {
+  class PickupSlot <<persisted>> {
+    id : int
+    starts_at : datetime {unique}
+    reserved : int
+    --
+    reserveIfCapacityAvailable(capacity)
+  }
+  class OpeningHours <<persisted>> {
+    weekday : int [key, 1..7 in app]
+    opens : time?
+    closes : time?
+    is_closed : bool
+    --
+    updateHours(opens, closes, closed)
+  }
+  class OpeningException <<persisted>> {
+    day : date [key]
+    opens : time?
+    closes : time?
+    is_closed : bool
+    note : string
+    --
+    saveForDate(day, opens, closes, closed, note)
+  }
+  class Setting <<persisted>> {
+    setting_key : string [key]
+    setting_value : text
+    --
+    read(key, default)
+    updateConfiguredValues(values)
+    pauseOrdering(durationOrManual)
+    resumeOrdering()
+  }
+  class PickupPolicy <<procedural logic>> {
+    --
+    orderingEnabled()
+    hoursForDate(day)
+    validatePickup(time)
+    reservePickup(time)
+  }
+}
+
+Category "1" -- "0..*" Product : categorizes
+Product "1" -- "0..*" ProductVariant : variants
+Product "0..*" -- "0..*" ModifierGroup : product_modifier_groups
+ModifierGroup "1" -- "0..*" ModifierOption : options
+Product "0..*" -- "0..*" Allergen : product_allergens
+ProductVariant "0..*" -- "0..*" Allergen : variant_allergens
+ModifierOption "0..*" -- "0..*" Allergen : modifier_option_allergens
+
+Order "1" -- "0..*" OrderItem : order_id
+Product "0..1" -- "0..*" OrderItem : product_id (nullable)
+OrderItem "1" -- "0..*" OrderItemOption : order_item_id
+Order "1" -- "0..*" OrderStatusHistory : order_id
+StaffUser "0..1" -- "0..*" OrderStatusHistory : staff_user_id (nullable)
+
+Cart "1" *-- "0..*" CartLine : session-owned lines
+CartLine ..> Product : validates current product
+CartLine ..> ProductVariant : optional selection
+CartLine ..> ModifierOption : selected IDs
+Order ..> Cart : snapshots at checkout
+Order ..> PickupPolicy : validates / reserves
+PickupPolicy ..> PickupSlot : increments reserved
+PickupPolicy ..> Setting : enable / pause / timing / capacity
+PickupPolicy ..> OpeningHours : weekly fallback
+PickupPolicy ..> OpeningException : date takes precedence
+
+note bottom of OrderItem
+Historical product / variant / price snapshots.
+No variant_id. product_id may become NULL.
+Database permits an order with zero items;
+checkout creates at least one.
+end note
+note bottom of OrderItemOption
+Historical names and price delta.
+No option_id or group_id.
+end note
+note bottom of PickupSlot
+No orders.pickup_slot_id.
+Capacity comes from settings, not this row.
+No implemented reservation release.
+end note
+@enduml
